@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Tracker</title>
+    <link rel="stylesheet" href="healthTracker.css">
+    <script src="healthTracker.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="page-header">
+        <div class="brand-mark" aria-hidden="true">+</div>
+        <div>
+          <p class="eyebrow">Family care, because they matter</p>
+          <h1>Health Tracker</h1>
+          <p class="page-description">Family cares for us, and we care for them.</p>
+        </div>
+      </header>
+
+      <!--VISIT FORM STARTS HERE-->
+      <div class="content-grid">
+        <section class="panel" aria-labelledby="visit-form-heading">
+          <div class="panel-heading">
+            <h2 id="visit-form-heading">Plan a visit</h2>
+            <p>Keep upcoming appointments and important details together.</p>
+          </div>
+
+          
+          <form id="visitForm">
+            <div class="form-fields">
+              <div class="field">
+                <label for="dateDisplay">Date <span aria-hidden="true">*</span></label>
+                <div class="date-picker-control">
+                  <input type="text" id="dateDisplay" placeholder="dd.mm.yyyy" readonly>
+                  <button class="date-picker-button" id="datePickerButton" type="button" aria-haspopup="dialog" aria-controls="calendarPopup" aria-expanded="false">
+                    Choose date
+                  </button>
+                </div>
+                <small class="field-help">Please fill all the required fields.</small>
+                <p class="date-error" id="dateError" role="alert" hidden>Please choose a date from the calendar.</p>
+
+                <div class="calendar-popup" id="calendarPopup" role="dialog" aria-label="Choose appointment date" hidden>
+                  <div class="calendar-header">
+                    <button class="calendar-nav" id="previousMonth" type="button" aria-label="Previous month">&lt;</button>
+                    <h3 id="calendarMonth" aria-live="polite"></h3>
+                    <button class="calendar-nav" id="nextMonth" type="button" aria-label="Next month">&gt;</button>
+                  </div>
+                  <table class="calendar-table">
+                    <thead>
+                      <tr>
+                        <th scope="col">Mo</th>
+                        <th scope="col">Tu</th>
+                        <th scope="col">We</th>
+                        <th scope="col">Th</th>
+                        <th scope="col">Fr</th>
+                        <th scope="col">Sa</th>
+                        <th scope="col">Su</th>
+                      </tr>
+                    </thead>
+                    <tbody id="calendarDays"></tbody>
+                  </table>
+                </div>
+                <input type="date" id="date" max="2099-12-31" hidden>
+              </div>
+
+              <div class="field">
+                <label for="familyMember">Family member <span aria-hidden="true">*</span></label>
+                <input type="text" placeholder="e.g. Alex" id="familyMember" required>
+              </div>
+
+              <div class="field field--full">
+                <label for="doctorOrClinic">Doctor or clinic <span aria-hidden="true">*</span></label>
+                <input type="text" placeholder="Name of doctor or clinic" id="doctorOrClinic" required>
+              </div>
+
+              <div class="field field--full">
+                <label for="doctorVisitReason">Reason for visit</label>
+                <textarea name="doctorVisitReason" id="doctorVisitReason" placeholder="What would you like to discuss?"></textarea>
+              </div>
+
+              <div class="field field--full">
+                <label for="optionalRemarks">Additional notes</label>
+                <textarea name="optionalRemarks" id="optionalRemarks" placeholder="Anything else to remember?"></textarea>
+              </div>
+            </div>
+
+            <button class="primary-button" id="visitFormButton" type="submit">
+              <span class="button-plus" aria-hidden="true">+</span>
+              Save visit
+            </button>
+          </form>
+        </section>
+
+        <!-- MEDICINE FORM STARTS HERE -->
+        <section class="panel" aria-labelledby="medicine-form-heading">
+          <div class="panel-heading">
+            <h2 id="medicine-form-heading">Medicine notes</h2>
+            <p>Record a medicine and any timing or usage details.</p>
+          </div>
+
+        
+          <form id="medicineForm">
+            <div class="form-fields">
+              <div class="field field--full">
+                <label for="medicine">Medicine name</label>
+                <input type="text" placeholder="Name of medicine" id="medicine">
+              </div>
+
+              <div class="field field--full">
+                <label for="medicineTime">When to take it</label>
+                <input type="text" placeholder="e.g. With breakfast" id="medicineTime">
+              </div>
+
+              <div class="field field--full">
+                <label for="medicineUsage">Usage details</label>
+                <textarea name="medicineUsage" id="medicineUsage" placeholder="Add any useful notes"></textarea>
+              </div>
+            </div>
+
+            <button class="primary-button" type="submit">
+              <span class="button-plus" aria-hidden="true">+</span>
+              Add medicine note
+            </button>
+          </form>
+        </section>
+
+        <section class="panel" aria-labelledby="visit-list-heading">
+          <div class="panel-heading">
+            <h2 id="visit-list-heading">Visit list</h2>
+            <p>Your saved appointments.</p>
+          </div>
+          <ul class="entry-list" id="visitList" aria-live="polite"></ul>
+          <p class="empty-state" id="visitEmpty">Your visits will appear here when you add one.</p>
+        </section>
+
+        <section class="panel" aria-labelledby="medicine-list-heading">
+          <div class="panel-heading">
+            <h2 id="medicine-list-heading">Medicine notations</h2>
+            <p>Your saved medicine details.</p>
+          </div>
+          <ul class="entry-list" id="medicineList" aria-live="polite"></ul>
+          <p class="empty-state" id="medicineEmpty">Your medicine notes will appear here when you add one.</p>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>
